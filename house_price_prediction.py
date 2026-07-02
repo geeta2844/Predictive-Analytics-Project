@@ -10,26 +10,14 @@ from sklearn.metrics import (
     r2_score
 )
 
-# ==========================
-# LOAD DATASET
-# ==========================
-
 df = pd.read_csv("House Price Prediction Dataset.csv")
 
 print("Dataset Shape:", df.shape)
 print("\nFirst 5 Rows:")
 print(df.head())
 
-# ==========================
-# CHECK MISSING VALUES
-# ==========================
-
 print("\nMissing Values:")
 print(df.isnull().sum())
-
-# ==========================
-# ENCODE CATEGORICAL COLUMNS
-# ==========================
 
 le = LabelEncoder()
 
@@ -37,17 +25,9 @@ df["Location"] = le.fit_transform(df["Location"])
 df["Condition"] = le.fit_transform(df["Condition"])
 df["Garage"] = le.fit_transform(df["Garage"])
 
-# ==========================
-# FEATURES & TARGET
-# ==========================
-
 X = df.drop(["Id", "Price"], axis=1)
 
 y = df["Price"]
-
-# ==========================
-# TRAIN TEST SPLIT
-# ==========================
 
 X_train, X_test, y_train, y_test = train_test_split(
     X,
@@ -56,23 +36,15 @@ X_train, X_test, y_train, y_test = train_test_split(
     random_state=42
 )
 
-# ==========================
 # MODEL TRAINING
-# ==========================
 
 model = LinearRegression()
 
 model.fit(X_train, y_train)
 
-# ==========================
 # PREDICTIONS
-# ==========================
 
 y_pred = model.predict(X_test)
-
-# ==========================
-# EVALUATION
-# ==========================
 
 mae = mean_absolute_error(y_test, y_pred)
 
@@ -88,10 +60,6 @@ print(f"MAE  : {mae:.2f}")
 print(f"RMSE : {rmse:.2f}")
 print(f"R² Score : {r2:.4f}")
 
-# ==========================
-# SAVE PREDICTIONS
-# ==========================
-
 results = pd.DataFrame({
     "Actual Price": y_test,
     "Predicted Price": y_pred
@@ -101,11 +69,6 @@ results.to_csv(
     "Predicted_Prices.csv",
     index=False
 )
-
-# ==========================
-# ACTUAL VS PREDICTED
-# ==========================
-
 plt.figure(figsize=(8,5))
 
 plt.plot(
